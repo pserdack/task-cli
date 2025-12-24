@@ -64,6 +64,26 @@ public class TaskManager
         Console.WriteLine($"Could not find element with id: {id}");
     }
 
+    public void UpdateTask(string rawId, string description)
+    {
+        if (!int.TryParse(rawId, out var id))
+        {
+            Console.WriteLine($"'Id' must be an integer and was: {rawId}");
+            return;
+        }
+
+        var taskIndex = tasks.FindIndex(it => it.Id == id);
+        if (taskIndex == -1)
+        {
+            Console.WriteLine($"Could not find task with id {id}");
+            return;
+        }
+        var updatedTask = tasks[taskIndex] with { Description = description };
+        tasks.RemoveAt(taskIndex);
+        tasks.Insert(taskIndex, updatedTask);
+        SaveTasks();
+    }
+
     public void ListAll()
     {
         Console.WriteLine("Tasks: ");

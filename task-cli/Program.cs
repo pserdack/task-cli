@@ -42,7 +42,8 @@ switch (args.Length)
 
         break;
     case 3 when args[0] == "update":
-        throw new NotImplementedException();
+        taskManager.UpdateTask(args[1], args[2]);
+        break;
     default:
         Utils.PrintHelp();
         break;
