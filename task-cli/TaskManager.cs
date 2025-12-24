@@ -39,6 +39,7 @@ public class TaskManager
         }
 
         tasks.Add(new Task(id, description, TaskState.Todo, DateTime.Now, DateTime.Now));
+        SaveTasks();
     }
 
     public void ListAll()

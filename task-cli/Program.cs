@@ -24,7 +24,6 @@ switch (args.Length)
             case "add":
                 var taskManager = new TaskManager("/home/rudi/Projects/task-cli/");
                 taskManager.AddTask(args[1]);
-                taskManager.SaveTasks();
                 break;
             case "remove":
                 throw new NotImplementedException();
