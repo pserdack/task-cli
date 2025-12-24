@@ -9,6 +9,6 @@ public record Task(
 ) {
     public string Format()
     {
-        return $"{Id} \'{Description}\' {Status.Format()}";
+        return $"{Id,3}|{CreatedAt:yyyy-MM-dd HH:mm:sszz}|{UpdatedAt:yyyy-MM-dd HH:mm:sszz}|{Status.Format(),11}|\'{Description}\'";
     }
 }

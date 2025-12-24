@@ -29,12 +29,29 @@ switch (args.Length)
                 taskManager.RemoveTask(args[1]);
                 break;
             case "list":
-                // Filtered List: done | in-progress | todo
-                throw new NotImplementedException();
+                switch (args[1])
+                {
+                    case "done":
+                        taskManager.ListFiltered(TaskState.Done);
+                        break;
+                    case "todo":
+                        taskManager.ListFiltered(TaskState.Todo);
+                        break;
+                    case "in-progress":
+                        taskManager.ListFiltered(TaskState.InProgress);
+                        break;
+                    default: 
+                        Console.WriteLine("Invalid state. (done, todo, in-progress)");
+                        break;
+                }
+
+                break;
             case "mark-done":
-                throw new NotImplementedException();
+                taskManager.UpdateTask(args[1], TaskState.Done);
+                break;
             case "mark-in-progress":
-                throw new NotImplementedException();
+                taskManager.UpdateTask(args[1], TaskState.InProgress);
+                break;
             default:
                 Utils.PrintHelp();
                 break;
