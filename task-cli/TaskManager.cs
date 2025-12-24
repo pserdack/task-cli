@@ -40,6 +40,28 @@ public class TaskManager
 
         tasks.Add(new Task(id, description, TaskState.Todo, DateTime.Now, DateTime.Now));
         SaveTasks();
+        Console.WriteLine($"Task added successfully (ID: {id})");
+    }
+
+    public void RemoveTask(string rawId)
+    {
+        if (!int.TryParse(rawId, out var id))
+        {
+            Console.WriteLine($"'Id' must be an integer and was: {rawId}");
+            return;
+        }
+        
+        for (var i = 0; i < tasks.Count; ++i)
+        {
+            if (tasks[i].Id == id)
+            {
+                tasks.RemoveAt(i);
+                SaveTasks();
+                return;
+            }
+        }
+
+        Console.WriteLine($"Could not find element with id: {id}");
     }
 
     public void ListAll()

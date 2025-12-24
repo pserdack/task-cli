@@ -1,5 +1,7 @@
 ﻿using task_cli;
 
+var taskManager = new TaskManager("/home/rudi/Projects/task-cli/");
+
 switch (args.Length)
 {
     case 0:
@@ -9,7 +11,6 @@ switch (args.Length)
         switch (args[0])
         {
             case "list":
-                var taskManager = new TaskManager("/home/rudi/Projects/task-cli/");
                 taskManager.ListAll();
                 break;
             default: 
@@ -22,11 +23,11 @@ switch (args.Length)
         switch (args[0])
         {
             case "add":
-                var taskManager = new TaskManager("/home/rudi/Projects/task-cli/");
                 taskManager.AddTask(args[1]);
                 break;
             case "remove":
-                throw new NotImplementedException();
+                taskManager.RemoveTask(args[1]);
+                break;
             case "list":
                 // Filtered List: done | in-progress | todo
                 throw new NotImplementedException();
