@@ -4,7 +4,7 @@ switch (args.Length)
 {
     case 0:
         Utils.PrintHelp();
-        return;
+        break;
     case 1:
         switch (args[0])
         {
