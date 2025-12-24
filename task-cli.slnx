@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="task-cli-test/task-cli-test.csproj" />
+  <Project Path="task-cli/task-cli.csproj" />
+</Solution>
