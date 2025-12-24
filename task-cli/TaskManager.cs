@@ -10,7 +10,8 @@ public class TaskManager
 
     public TaskManager(string path)
     {
-        filePath = $"{path}tasks.json";
+        // filePath = $"{path}tasks.json";
+        filePath = Path.Combine(path, "tasks.json");
         if (File.Exists(filePath))
         {
             tasks = ReadFile();

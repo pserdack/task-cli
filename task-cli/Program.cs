@@ -1,6 +1,6 @@
 ﻿using task_cli;
 
-var taskManager = new TaskManager("/home/rudi/Projects/task-cli/");
+var taskManager = new TaskManager(Directory.GetCurrentDirectory());
 
 switch (args.Length)
 {
