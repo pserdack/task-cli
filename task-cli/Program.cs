@@ -8,8 +8,10 @@ switch (args.Length)
     case 1:
         switch (args[0])
         {
-            case "list": 
-                throw new NotImplementedException();
+            case "list":
+                var taskManager = new TaskManager("/home/rudi/Projects/task-cli/");
+                taskManager.ListAll();
+                break;
             default: 
                 Utils.PrintHelp();
                 break;
@@ -20,7 +22,10 @@ switch (args.Length)
         switch (args[0])
         {
             case "add":
-                throw new NotImplementedException();
+                var taskManager = new TaskManager("/home/rudi/Projects/task-cli/");
+                taskManager.AddTask(args[1]);
+                taskManager.SaveTasks();
+                break;
             case "remove":
                 throw new NotImplementedException();
             case "list":
